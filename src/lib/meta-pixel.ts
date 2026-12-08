@@ -17,7 +17,7 @@ type Fbq = {
 };
 
 export const META_PIXEL_ID =
-  (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || "2036567983884558";
+  (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || "4688451341476430";
 
 export function isMetaPixelEnabled(): boolean {
   return Boolean(META_PIXEL_ID);

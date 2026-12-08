@@ -6,7 +6,7 @@ export function getMetaPixelId(): string {
   return (
     process.env.META_PIXEL_ID?.trim() ||
     process.env.VITE_META_PIXEL_ID?.trim() ||
-    "2036567983884558"
+    "4688451341476430"
   );
 }
 

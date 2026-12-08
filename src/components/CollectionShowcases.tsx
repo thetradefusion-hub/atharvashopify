@@ -15,6 +15,15 @@ const accentClasses: Record<string, { eyebrow: string; gradient: string }> = {
   green: { eyebrow: "text-primary", gradient: "text-gradient-green" },
 };
 
+/** Hidden from homepage showcase (still available on /categories + collection pages). */
+const HOMEPAGE_HIDDEN_SECTION_IDS = new Set([
+  "wellness-oil-balm",
+  "immunity-wellness",
+  "beauty-personal-care",
+]);
+
+const HOMEPAGE_SECTIONS = CATALOG_SECTIONS.filter((s) => !HOMEPAGE_HIDDEN_SECTION_IDS.has(s.id));
+
 export function CollectionShowcases() {
   const [bySection, setBySection] = useState<ShopifyProduct[][]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +35,7 @@ export function CollectionShowcases() {
         const sections = await Promise.all(
           // No store-wide fallback here — only show sections that have matching handles
           // (Customer Favourites already falls back via ProductShowcase).
-          CATALOG_SECTIONS.map((s) => fetchCatalogProducts(s.products, 8, { fallbackToStore: false })),
+          HOMEPAGE_SECTIONS.map((s) => fetchCatalogProducts(s.products, 8, { fallbackToStore: false })),
         );
         if (!cancelled) setBySection(sections);
       } finally {
@@ -49,22 +58,12 @@ export function CollectionShowcases() {
     );
   }
 
-  const populated = CATALOG_SECTIONS.map((meta, i) => ({
+  const populated = HOMEPAGE_SECTIONS.map((meta, i) => ({
     meta,
     products: bySection[i] ?? [],
   })).filter(({ products }) => products.length > 0);
 
-  if (populated.length === 0) {
-    return (
-      <section className="py-16 sm:py-24 scroll-mt-20">
-        <div className="mx-auto max-w-2xl px-4 text-center">
-          <Package className="w-10 h-10 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-foreground mb-2">No products yet</h3>
-          <p className="text-muted-foreground text-sm">Products will appear when published in Shopify.</p>
-        </div>
-      </section>
-    );
-  }
+  if (populated.length === 0) return null;
 
   return (
     <section className="scroll-mt-20">

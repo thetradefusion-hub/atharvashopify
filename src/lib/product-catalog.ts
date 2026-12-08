@@ -74,6 +74,7 @@ const H = {
   urjasCap: ["urjas-deep-gold-plus-capsules"],
   urjasOil: ["urjas-deep-oil"],
   urjasSyr: ["urjas-deep-syrup"],
+  pyorrheaMukti: ["pyorrhea-mukti-liquid-100ml"],
   // Legacy DARDGO (ignored if not on store)
   painOil: [
     "dardgo-herbal-pain-relief-massage-oil-supports-muscle-relaxation-care",
@@ -87,6 +88,7 @@ const H = {
 
 /** Homepage hero grid + first showcase block */
 export const CUSTOMER_FAVOURITES: CatalogProduct[] = [
+  { label: "Pyorrhea Mukti Liquid", handles: [...H.pyorrheaMukti] },
   { label: "Keshtune Hair Oil", handles: [...H.keshtune] },
   { label: "Kumkumadi Face Oil", handles: [...H.kumkumadi] },
   { label: "Balbuddhi Swarnaprashan", handles: [...H.balbuddhi] },
