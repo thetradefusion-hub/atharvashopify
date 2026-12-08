@@ -185,6 +185,9 @@ function ProductCard({ product }: { product: ShopifyProduct }) {
             </span>
           </div>
         )}
+        <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
+          10% OFF
+        </span>
         <button
           onClick={(e) => {
             e.preventDefault();
@@ -205,9 +208,14 @@ function ProductCard({ product }: { product: ShopifyProduct }) {
           {node.title}
         </h3>
         <div className="flex items-center justify-between gap-2 mt-2">
-          <span className="text-base sm:text-lg font-bold text-foreground">
-            ₹{parseFloat(price.amount).toFixed(0)}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-base sm:text-lg font-bold text-foreground">
+              ₹{parseFloat(price.amount).toFixed(0)}
+            </span>
+            <span className="text-[10px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+              10% OFF
+            </span>
+          </div>
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={handleAddToCart}

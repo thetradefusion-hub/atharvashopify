@@ -114,6 +114,9 @@ export function ProductShowcase() {
                           </span>
                         </div>
                       )}
+                      <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
+                        10% OFF
+                      </span>
                       {/* Wishlist button */}
                       <button
                         onClick={(e) => {
@@ -139,9 +142,12 @@ export function ProductShowcase() {
                       </h3>
                       <div className="min-h-[2px] flex-1" aria-hidden />
                       <div className="flex shrink-0 items-end justify-between gap-2 border-t border-border/50 pt-3">
-                        <div>
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <span className="text-base font-bold text-foreground sm:text-lg">
                             ₹{displayPrice.toFixed(0)}
+                          </span>
+                          <span className="text-[10px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                            10% OFF
                           </span>
                         </div>
                         <motion.button

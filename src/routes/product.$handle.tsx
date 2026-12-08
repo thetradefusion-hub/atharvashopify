@@ -392,10 +392,8 @@ function ProductPage() {
   const variant = product?.variants?.edges?.[selectedVariant]?.node;
   const comparePrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : null;
   const price = variant ? parseFloat(variant.price.amount) : 0;
-  const discount =
-    comparePrice && comparePrice > price
-      ? Math.round(((comparePrice - price) / comparePrice) * 100)
-      : 0;
+  /** Always shown next to PDP prices (promo badge). */
+  const PROMO_OFF_PERCENT = 10;
   const savings = comparePrice && comparePrice > price ? comparePrice - price : 0;
   const inStock = variant ? variant.availableForSale !== false : true;
 
@@ -630,12 +628,10 @@ function ProductPage() {
                     </button>
 
                     <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 flex flex-col gap-1 sm:gap-1.5 pointer-events-none">
-                      {discount > 0 && (
-                        <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-red-500 text-white text-[10px] sm:text-[11px] font-bold shadow-md">
-                          <Zap className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                          {discount}% OFF
-                        </span>
-                      )}
+                      <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-red-500 text-white text-[10px] sm:text-[11px] font-bold shadow-md">
+                        <Zap className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                        {PROMO_OFF_PERCENT}% OFF
+                      </span>
                       <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-brand-yellow text-foreground text-[10px] sm:text-[11px] font-bold shadow-md">
                         <Award className="w-2.5 h-2.5 sm:w-3 sm:h-3" strokeWidth={2.4} />
                         Bestseller
@@ -724,12 +720,10 @@ function ProductPage() {
                     </Carousel>
 
                     <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-col gap-1">
-                      {discount > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
-                          <Zap className="h-2.5 w-2.5" />
-                          {discount}% OFF
-                        </span>
-                      )}
+                      <span className="inline-flex items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
+                        <Zap className="h-2.5 w-2.5" />
+                        {PROMO_OFF_PERCENT}% OFF
+                      </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-brand-yellow px-2 py-0.5 text-[10px] font-bold text-foreground shadow-md">
                         <Award className="h-2.5 w-2.5" strokeWidth={2.4} />
                         Bestseller
@@ -876,20 +870,18 @@ function ProductPage() {
 
                 {/* Price block (with savings + tax line) */}
                 <div className="rounded-2xl bg-gradient-to-br from-primary/5 via-brand-yellow/5 to-transparent border border-primary/10 p-3.5 sm:p-5 mb-4">
-                  <div className="flex flex-wrap items-baseline gap-x-2 sm:gap-x-3 gap-y-1">
+                  <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1">
                     <p className="text-2xl min-[400px]:text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight tabular-nums">
                       ₹{price.toFixed(0)}
                     </p>
                     {comparePrice && comparePrice > price && (
-                      <>
-                        <p className="text-sm sm:text-lg text-muted-foreground line-through">
-                          ₹{comparePrice.toFixed(0)}
-                        </p>
-                        <span className="text-[10px] sm:text-xs font-bold bg-red-500 text-white px-2 py-0.5 rounded-full">
-                          {discount}% OFF
-                        </span>
-                      </>
+                      <p className="text-sm sm:text-lg text-muted-foreground line-through">
+                        ₹{comparePrice.toFixed(0)}
+                      </p>
                     )}
+                    <span className="text-[10px] sm:text-xs font-bold bg-red-500 text-white px-2 py-0.5 rounded-full">
+                      {PROMO_OFF_PERCENT}% OFF
+                    </span>
                   </div>
                   {savings > 0 && (
                     <p className="mt-1.5 text-xs sm:text-sm font-semibold text-green-700 dark:text-green-500">
@@ -1092,8 +1084,11 @@ function ProductPage() {
                       <p className="text-[12px] font-semibold text-foreground line-clamp-2 leading-tight">
                         {product.title}
                       </p>
-                      <p className="text-[12px] text-primary font-bold mt-0.5">
+                      <p className="text-[12px] text-primary font-bold mt-0.5 inline-flex items-center gap-1.5">
                         ₹{price.toFixed(0)}
+                        <span className="text-[9px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                          {PROMO_OFF_PERCENT}% OFF
+                        </span>
                       </p>
                     </div>
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
@@ -1128,8 +1123,11 @@ function ProductPage() {
                           <p className="text-[12px] font-semibold text-foreground line-clamp-2 leading-tight">
                             {p.title}
                           </p>
-                          <p className="text-[12px] text-primary font-bold mt-0.5">
+                          <p className="text-[12px] text-primary font-bold mt-0.5 inline-flex items-center gap-1.5">
                             ₹{pPrice.toFixed(0)}
+                            <span className="text-[9px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                              {PROMO_OFF_PERCENT}% OFF
+                            </span>
                           </p>
                         </div>
                         <input
@@ -1196,7 +1194,12 @@ function ProductPage() {
                       <p className="mt-2 text-xs font-semibold text-foreground line-clamp-2">
                         {product.title}
                       </p>
-                      <p className="text-xs text-primary font-bold">₹{price.toFixed(0)}</p>
+                      <p className="text-xs text-primary font-bold inline-flex items-center gap-1.5">
+                        ₹{price.toFixed(0)}
+                        <span className="text-[9px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                          {PROMO_OFF_PERCENT}% OFF
+                        </span>
+                      </p>
                     </div>
 
                     {fbtCompanions.map((edge: any) => {
@@ -1241,7 +1244,12 @@ function ProductPage() {
                             <p className="mt-2 text-xs font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
                               {p.title}
                             </p>
-                            <p className="text-xs text-primary font-bold">₹{pPrice.toFixed(0)}</p>
+                            <p className="text-xs text-primary font-bold inline-flex items-center gap-1.5">
+                              ₹{pPrice.toFixed(0)}
+                              <span className="text-[9px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                                {PROMO_OFF_PERCENT}% OFF
+                              </span>
+                            </p>
                           </label>
                         </div>
                       );
@@ -1613,10 +1621,6 @@ function ProductPage() {
                   const pCompare = variantNode?.compareAtPrice
                     ? parseFloat(variantNode.compareAtPrice.amount)
                     : null;
-                  const pDiscount =
-                    pCompare && pCompare > pPrice
-                      ? Math.round(((pCompare - pPrice) / pCompare) * 100)
-                      : 0;
                   const pSoldOut = variantNode ? !variantNode.availableForSale : false;
                   return (
                     <Link
@@ -1637,11 +1641,9 @@ function ProductPage() {
                             <Package className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
                           </div>
                         )}
-                        {pDiscount > 0 && (
-                          <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] sm:text-[10px] font-bold shadow">
-                            {pDiscount}% OFF
-                          </span>
-                        )}
+                        <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] sm:text-[10px] font-bold shadow">
+                          {PROMO_OFF_PERCENT}% OFF
+                        </span>
                         {pSoldOut && (
                           <div className="absolute inset-0 flex items-center justify-center bg-foreground/40">
                             <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold">
@@ -1662,9 +1664,14 @@ function ProductPage() {
                         </h3>
                         <div className="mt-auto flex items-end justify-between gap-2 border-t border-border/40 pt-2">
                           <div className="min-w-0">
-                            <p className="text-[13px] sm:text-base font-bold text-foreground">
-                              ₹{pPrice.toFixed(0)}
-                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <p className="text-[13px] sm:text-base font-bold text-foreground">
+                                ₹{pPrice.toFixed(0)}
+                              </p>
+                              <span className="text-[9px] sm:text-[10px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                                {PROMO_OFF_PERCENT}% OFF
+                              </span>
+                            </div>
                             {pCompare && pCompare > pPrice && (
                               <p className="text-[10px] sm:text-[11px] text-muted-foreground line-through">
                                 ₹{pCompare.toFixed(0)}
@@ -1716,16 +1723,7 @@ function ProductPage() {
             <p className="text-[15px] font-bold text-foreground leading-none tabular-nums">
               ₹{price.toFixed(0)}
             </p>
-            {discount > 0 ? (
-              <p className="text-[9.5px] text-red-500 font-bold mt-0.5">{discount}% OFF</p>
-            ) : (
-              comparePrice &&
-              comparePrice > price && (
-                <p className="text-[9.5px] text-muted-foreground line-through mt-0.5">
-                  ₹{comparePrice.toFixed(0)}
-                </p>
-              )
-            )}
+            <p className="text-[9.5px] text-red-500 font-bold mt-0.5">{PROMO_OFF_PERCENT}% OFF</p>
           </div>
           <div className="inline-flex shrink-0 items-center rounded-xl border border-border bg-card overflow-hidden">
             <button
@@ -1795,11 +1793,9 @@ function ProductPage() {
                       ₹{comparePrice.toFixed(0)}
                     </span>
                   )}
-                  {discount > 0 && (
-                    <span className="text-[10px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
-                      {discount}% OFF
-                    </span>
-                  )}
+                  <span className="text-[10px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                    {PROMO_OFF_PERCENT}% OFF
+                  </span>
                 </div>
               </div>
               <div className="inline-flex items-center border border-border rounded-xl bg-card flex-shrink-0">
