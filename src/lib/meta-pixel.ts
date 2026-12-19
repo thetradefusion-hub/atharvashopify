@@ -16,8 +16,17 @@ type Fbq = {
   version: string;
 };
 
-export const META_PIXEL_ID =
-  (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || "4688451341476430";
+const DEFAULT_META_PIXEL_ID = "4688451341476430";
+/** Old DARDGO / previous pixel — ignore if leftover in hosting env. */
+const LEGACY_META_PIXEL_ID = "2036567983884558";
+
+function resolveMetaPixelId(): string {
+  const fromEnv = (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim();
+  if (!fromEnv || fromEnv === LEGACY_META_PIXEL_ID) return DEFAULT_META_PIXEL_ID;
+  return fromEnv;
+}
+
+export const META_PIXEL_ID = resolveMetaPixelId();
 
 export function isMetaPixelEnabled(): boolean {
   return Boolean(META_PIXEL_ID);

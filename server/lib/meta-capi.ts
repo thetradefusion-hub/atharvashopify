@@ -2,12 +2,14 @@ import { createHash } from "node:crypto";
 
 const META_GRAPH_VERSION = "v21.0";
 
+const DEFAULT_META_PIXEL_ID = "4688451341476430";
+const LEGACY_META_PIXEL_ID = "2036567983884558";
+
 export function getMetaPixelId(): string {
-  return (
-    process.env.META_PIXEL_ID?.trim() ||
-    process.env.VITE_META_PIXEL_ID?.trim() ||
-    "4688451341476430"
-  );
+  const fromEnv =
+    process.env.META_PIXEL_ID?.trim() || process.env.VITE_META_PIXEL_ID?.trim() || "";
+  if (!fromEnv || fromEnv === LEGACY_META_PIXEL_ID) return DEFAULT_META_PIXEL_ID;
+  return fromEnv;
 }
 
 export function getMetaAccessToken(): string | null {
