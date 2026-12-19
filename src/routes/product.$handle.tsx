@@ -295,6 +295,15 @@ function ProductPage() {
     if (!product) return;
     const v = product.variants.edges[selectedVariant]?.node;
     if (!v || v.availableForSale === false) return;
+    if (isShiprocketCheckoutConfigured()) {
+      try {
+        await shiprocketBuyDirect(buildShiprocketProductPayload(v.id, quantity));
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : "Checkout failed");
+        await handleAddToCart();
+      }
+      return;
+    }
     if (isRazorpayMagicCheckoutConfigured()) {
       await handleAddToCart();
       const { cartId, items } = useCartStore.getState();
@@ -303,15 +312,6 @@ function ProductPage() {
         return;
       }
       window.location.assign("/checkout");
-      return;
-    }
-    if (isShiprocketCheckoutConfigured()) {
-      try {
-        await shiprocketBuyDirect(buildShiprocketProductPayload(v.id, quantity));
-      } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Checkout failed");
-        await handleAddToCart();
-      }
       return;
     }
     // Native Shopify Checkout (Storefront Cart API) — used when Magic/Fastrr are off.

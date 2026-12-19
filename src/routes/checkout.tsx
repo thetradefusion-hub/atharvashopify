@@ -33,17 +33,17 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function checkoutModeLabel(): string {
-  if (isRazorpayMagicCheckoutConfigured()) return "Opening Razorpay Magic Checkout";
   if (isShiprocketCheckoutConfigured()) return "Opening Shiprocket checkout";
+  if (isRazorpayMagicCheckoutConfigured()) return "Opening Razorpay Magic Checkout";
   return "Redirecting to checkout";
 }
 
 function checkoutModeHint(): string {
-  if (isRazorpayMagicCheckoutConfigured()) {
-    return "You’ll complete payment in Razorpay Magic Checkout — orders sync to Shopify.";
-  }
   if (isShiprocketCheckoutConfigured()) {
     return "You’ll be taken to our secure Shiprocket checkout — same flow as on our Shopify storefront.";
+  }
+  if (isRazorpayMagicCheckoutConfigured()) {
+    return "You’ll complete payment in Razorpay Magic Checkout — orders sync to Shopify.";
   }
   return "Please wait while we redirect you to our secure payment gateway…";
 }
@@ -106,6 +106,26 @@ function CheckoutPage() {
         0,
       );
 
+      if (isShiprocketCheckoutConfigured()) {
+        if (latestItems.length === 0) {
+          if (!cancelled) setPhase("empty");
+          return;
+        }
+        trackMetaInitiateCheckout(latestItems, checkoutValue);
+        try {
+          await initiateShiprocketCartFromItems(latestItems, {
+            couponCode: checkoutCoupon || undefined,
+          });
+        } catch (e) {
+          if (cancelled) return;
+          const msg = e instanceof Error ? e.message : "Checkout could not start.";
+          setErrorMsg(msg);
+          setPhase("error");
+          toast.error(msg);
+        }
+        return;
+      }
+
       if (isRazorpayMagicCheckoutConfigured()) {
         if (latestItems.length === 0 || !cartId) {
           if (!cancelled) setPhase("empty");
@@ -142,26 +162,6 @@ function CheckoutPage() {
             window.location.assign(shopifyUrl);
             return;
           }
-          setErrorMsg(msg);
-          setPhase("error");
-          toast.error(msg);
-        }
-        return;
-      }
-
-      if (isShiprocketCheckoutConfigured()) {
-        if (latestItems.length === 0) {
-          if (!cancelled) setPhase("empty");
-          return;
-        }
-        trackMetaInitiateCheckout(latestItems, checkoutValue);
-        try {
-          await initiateShiprocketCartFromItems(latestItems, {
-            couponCode: checkoutCoupon || undefined,
-          });
-        } catch (e) {
-          if (cancelled) return;
-          const msg = e instanceof Error ? e.message : "Checkout could not start.";
           setErrorMsg(msg);
           setPhase("error");
           toast.error(msg);
